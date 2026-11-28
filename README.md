@@ -1,64 +1,23 @@
 # Django_Blog_Post
 
-Commands to run the application:
+## Local development
 
---> yum install update
+Use Python 3.12 or later to run the development server locally.
 
---> Hostnamectl set-hostname django-server
+```sh
+cd django_project
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(50))')"
+export DJANGO_DEBUG=1
+python manage.py migrate
+python manage.py runserver
+```
 
---> Modify /etc/hosts file to add entry for IP address ---> Django-server
-
-
-
-For SSH Key Based Authentication:
-
---> mkdir -p ~/.ssh
-
---> ssh-keygen -b 4096 -t rsa -m pem
-
---> Use SCP command to copy public key from local to EC2 instance
-
---> chmod 700 ~/.ssh/
-
---> chmod 600 ~/.ssh/*
-
---> nano /etc/ssh/sshd_config —> PasswordAuthentication no, PermitRootLogin no
-
---> systemctl restart ssh
-
-
-
-Installing Dependencises and running Application:
-
- --> apt-get install python3-pip
- 
- --> apt-get install python3-venv
- 
- --> python3 -m venv Django_project/venv
- 
- --> cd Django-project —> source venv/bin/activate
- 
- --> pip install -r requirements.txt
-
-
-
-Modify project settings.py file ALLOWED_HOSTS to include server IP address so that Django knows whom to allow
-
-Inside settings.py file
-
- --> STATIC_ROOT = os.path.join(BASE_DIR, ’static’)
-
-python manage.py collectstatic
-
-
-
-Lastly run the application using the command below:
-
---> python manage.py runserver 0.0.0.0:8000
-
-Then from navigating to serverpublicIp:8000 you can view the application running.
-
-
+Open http://127.0.0.1:8000/. Migrations create a fresh local SQLite database.
+For SMTP password resets, configure `EMAIL_USER` and `EMAIL_PASS` in the
+existing `/etc/secrets.json` file.
 
 Functionalities:
 

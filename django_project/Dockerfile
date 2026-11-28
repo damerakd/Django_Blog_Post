@@ -1,4 +1,4 @@
-FROM python:3
+FROM python:3.12-slim
 
 WORKDIR /home/ec2-user/django_project
 
