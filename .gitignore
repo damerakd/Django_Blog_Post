@@ -1,0 +1,10 @@
+# Local Django state
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite3
+*.sqlite3-*
+.env
+secrets.json
+django_project/media/profile_pics/
